@@ -1,0 +1,36 @@
+@startuml
+' Style settings
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+
+' Define classes
+class DocumentElement {
+  +clone(): DocumentElement
+  +render(): void
+  +getContent(): String
+  +setContent(content: String): void
+  {abstract}
+}
+
+class TextElement {
+  -content: String
+  -font: String
+  -size: int
+  +TextElement(content: String, font: String, size: int)
+  +clone(): DocumentElement
+  +render(): void
+  +getContent(): String
+  +setContent(content: String): void
+  +setFont(font: String): void
+  +setSize(size: int): void
+  +toString(): String
+}
+
+' Define relationships
+DocumentElement <|-- TextElement : implements
+
+' Add notes
+note "The Prototype pattern allows TextElement to create\nnew instances by cloning existing ones, which is\nmore efficient than creating new objects from scratch." as N1
+N1 .. TextElement
+
+@enduml
